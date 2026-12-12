@@ -96,7 +96,7 @@ namespace {
                 StripControl::leds[StripControl::MATRIX_LEDS - 1U] = CRGB::Black;
                 StripControl::show();
             }
-            color = static_cast<uint8_t>(ESP8266TrueRandom.random(0, 128));
+            color = static_cast<uint8_t>(random(0, 128));
         }
     }
 
@@ -118,8 +118,7 @@ namespace {
             if (firstPass) {
                 StripControl::leds[currentLED] = CHSV(static_cast<uint8_t>(currentLED), 255U, 255U);
             } else {
-                StripControl::leds[currentLED] =
-                        CHSV(static_cast<uint8_t>(ESP8266TrueRandom.random(0, 256)), 255U, 255U);
+                StripControl::leds[currentLED] = CHSV(static_cast<uint8_t>(random(0, 256)), 255U, 255U);
             }
 
             StripControl::show();
@@ -161,7 +160,7 @@ namespace {
             pixelCounter++;
             if (pixelCounter >= StripControl::MATRIX_LEDS) {
                 pixelCounter = 0U;
-                color = static_cast<uint32_t>(ESP8266TrueRandom.random(0, 128));
+                color = static_cast<uint32_t>(random(0, 128));
             }
 
             fill_solid(&StripControl::leds[0], static_cast<int>(StripControl::MATRIX_LEDS), CRGB::Black);
@@ -196,7 +195,7 @@ namespace {
         lastTime = millis();
 
         if (isNewCycle && lightsMode == 1U) {
-            color = static_cast<uint32_t>(ESP8266TrueRandom.random(0, 128));
+            color = static_cast<uint32_t>(random(0, 128));
             isNewCycle = false;
         }
 
@@ -220,7 +219,7 @@ namespace {
                     break;
 
                 case 3U:
-                    pixelColor = CRGB(pgm_read_dword_near(&Colors::mainColors[ESP8266TrueRandom.random(0, 128)]));
+                    pixelColor = CRGB(pgm_read_dword_near(&Colors::mainColors[random(0, 128)]));
                     break;
                 default:;
             }

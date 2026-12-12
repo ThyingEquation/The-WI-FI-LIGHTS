@@ -204,11 +204,9 @@ namespace {
             StripControl::show();
 
             for (uint8_t i = 0U; i < 8U; i++) {
-                pos[0][i] = static_cast<int8_t>(
-                        ESP8266TrueRandom.random(0, static_cast<int32_t>(StripControl::MATRIX_HEIGHT)));
-                pos[1][i] = static_cast<int8_t>(
-                        ESP8266TrueRandom.random(0, static_cast<int32_t>(StripControl::MATRIX_WIDTH)));
-                dir[i] = static_cast<int8_t>(ESP8266TrueRandom.random(0, 3));
+                pos[0][i] = static_cast<int8_t>(random(0, static_cast<int>(StripControl::MATRIX_HEIGHT)));
+                pos[1][i] = static_cast<int8_t>(random(0, static_cast<int>(StripControl::MATRIX_WIDTH)));
+                dir[i] = static_cast<int8_t>(random(0, 3));
             }
         }
 
@@ -328,11 +326,11 @@ namespace {
 
     void initPoints() {
         for (auto &pt: points) {
-            pt.x = static_cast<int16_t>(ESP8266TrueRandom.random(0, static_cast<int32_t>(StripControl::MATRIX_WIDTH)));
-            pt.y = static_cast<int16_t>(ESP8266TrueRandom.random(0, static_cast<int32_t>(StripControl::MATRIX_HEIGHT)));
+            pt.x = static_cast<int16_t>(random(0, static_cast<int32_t>(StripControl::MATRIX_WIDTH)));
+            pt.y = static_cast<int16_t>(random(0, static_cast<int32_t>(StripControl::MATRIX_HEIGHT)));
             pt.color = CHSV(random8(), 255U, 255U);
-            pt.directionX = (ESP8266TrueRandom.random(0, 2) == 0) ? static_cast<int16_t>(1) : static_cast<int16_t>(-1);
-            pt.directionY = (ESP8266TrueRandom.random(0, 2) == 0) ? static_cast<int16_t>(1) : static_cast<int16_t>(-1);
+            pt.directionX = (random(0, 2) == 0) ? static_cast<int16_t>(1) : static_cast<int16_t>(-1);
+            pt.directionY = (random(0, 2) == 0) ? static_cast<int16_t>(1) : static_cast<int16_t>(-1);
         }
     }
 

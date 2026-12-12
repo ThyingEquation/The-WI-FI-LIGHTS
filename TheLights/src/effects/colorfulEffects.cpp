@@ -224,17 +224,16 @@ namespace {
                            static_cast<uint16_t>(StripControl::MATRIX_HEIGHT));
         if (loadingFlag6) {
             loadingFlag6 = false;
-            randomSeed(millis());
             for (byte i = 0U; i < 32U; i++) {
-                lightersSpeedX6[i] = static_cast<uint32_t>(-10 + ESP8266TrueRandom.random(0, 21));
-                lightersSpeedY6[i] = static_cast<uint32_t>(-10 + ESP8266TrueRandom.random(0, 21));
-                mass6[i] = static_cast<uint8_t>(ESP8266TrueRandom.random(0, 6) + 5);
-                lightersSpeedZ[i] = static_cast<uint8_t>(3 + ESP8266TrueRandom.random(0, 23));
-                lightersPosX6[i] = static_cast<uint32_t>(
-                        ESP8266TrueRandom.random(0, static_cast<int32_t>(StripControl::MATRIX_WIDTH * 10U)));
-                lightersPosY6[i] = static_cast<uint32_t>(
-                        ESP8266TrueRandom.random(0, static_cast<int32_t>(StripControl::MATRIX_HEIGHT * 10U)));
-                lColor6[i] = static_cast<uint8_t>(ESP8266TrueRandom.random(0, 9) * 28);
+                lightersSpeedX6[i] = static_cast<uint32_t>(-10 + random(0, 21));
+                lightersSpeedY6[i] = static_cast<uint32_t>(-10 + random(0, 21));
+                mass6[i] = static_cast<uint8_t>(random(0, 6) + 5);
+                lightersSpeedZ[i] = static_cast<uint8_t>(3 + random(0, 23));
+                lightersPosX6[i] =
+                        static_cast<uint32_t>(random(0, static_cast<long>(StripControl::MATRIX_WIDTH * 10U)));
+                lightersPosY6[i] =
+                        static_cast<uint32_t>(random(0, static_cast<long>(StripControl::MATRIX_HEIGHT * 10U)));
+                lColor6[i] = static_cast<uint8_t>(random(0, 9) * 28);
             }
         }
 
@@ -272,12 +271,11 @@ namespace {
         }
 
         EVERY_N_SECONDS(15U) {
-            randomSeed(millis());
             for (byte i = 0U; i < 32U; i++) {
-                lightersSpeedX6[i] = static_cast<uint32_t>(-10 + ESP8266TrueRandom.random(0, 21));
-                lightersSpeedY6[i] = static_cast<uint32_t>(ESP8266TrueRandom.random(0, 360));
-                mass6[i] = static_cast<uint8_t>(5 + ESP8266TrueRandom.random(0, 6));
-                lightersSpeedZ[i] = static_cast<uint8_t>(3 + ESP8266TrueRandom.random(0, 23));
+                lightersSpeedX6[i] = static_cast<uint32_t>(-10 + random(0, 21));
+                lightersSpeedY6[i] = static_cast<uint32_t>(random(0, 360));
+                mass6[i] = static_cast<uint8_t>(5 + random(0, 6));
+                lightersSpeedZ[i] = static_cast<uint8_t>(3 + random(0, 23));
             }
         }
         StripControl::show();
@@ -429,7 +427,7 @@ namespace {
             waveRainbow = 0U;
         }
         for (uint16_t i = 0U; i < StripControl::MATRIX_LEDS; i++) {
-            StripControl::leds[i] = Effects::wheel((i + waveRainbow) & 255U);
+            StripControl::leds[i] = Effects::wheel(i + waveRainbow & 255U);
         }
         StripControl::show();
     }
@@ -465,7 +463,7 @@ namespace {
         fadeAll();
         StripControl::show();
 
-        position = static_cast<int16_t>((position + direction));
+        position = static_cast<int16_t>(position + direction);
 
         if (position >= static_cast<int16_t>(StripControl::MATRIX_LEDS)) {
             position = static_cast<int16_t>(StripControl::MATRIX_LEDS - 2U);

@@ -101,11 +101,11 @@ namespace {
         }
 
         for (byte i = 0U; i < 8U; i++) {
-            const auto x = static_cast<uint32_t>(ESP8266TrueRandom.random(0, static_cast<long>(StripControl::MATRIX_WIDTH)));
-            const auto y = static_cast<uint32_t>(ESP8266TrueRandom.random(0, static_cast<long>(StripControl::MATRIX_HEIGHT)));
+            const auto x = static_cast<uint32_t>(random(0, static_cast<long>(StripControl::MATRIX_WIDTH)));
+            const auto y = static_cast<uint32_t>(random(0, static_cast<long>(StripControl::MATRIX_HEIGHT)));
             if (SF[x][y] == 0U) {
                 SF[x][y] = 255U;
-                FF[x][y] = static_cast<uint8_t>(ESP8266TrueRandom.random(0, 255));
+                FF[x][y] = static_cast<uint8_t>(random(0, 255));
             }
         }
 
@@ -114,7 +114,7 @@ namespace {
                 if (SF[x][y] <= 30U) {
                     SF[x][y] = 0U;
                 } else {
-                    SF[x][y] = (SF[x][y] <= 8U) ? static_cast<uint8_t>(0) : static_cast<uint8_t>(SF[x][y] - 8U);
+                    SF[x][y] = SF[x][y] <= 8U ? static_cast<uint8_t>(0) : static_cast<uint8_t>(SF[x][y] - 8U);
                     StripControl::leds[Effects::getIndex(x, y)] = CHSV(FF[x][y], 255U, SF[x][y]);
                 }
             }

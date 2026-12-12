@@ -155,7 +155,7 @@ namespace {
         previousMillis = millis();
 
         if (ledsCount >= StripControl::MATRIX_LEDS) {
-            color = static_cast<uint32_t>(ESP8266TrueRandom.random(0, 128));
+            color = static_cast<uint32_t>(random(0, 128));
             ledsCount = 0U;
         }
 
@@ -185,7 +185,7 @@ namespace {
             if (millis() - pauseStartTime >= static_cast<uint16_t>(DrawDelays::FULL_FILL_DELAY)) {
                 isPaused = false;
                 currentDistance = 0U;
-                color = static_cast<uint32_t>(ESP8266TrueRandom.random(0, 128));
+                color = static_cast<uint32_t>(random(0, 128));
             }
             return;
         }
@@ -226,7 +226,7 @@ namespace {
         static uint32_t pauseStart = 0U;
 
         if (Effects::checkCommandReceived()) {
-            color = static_cast<uint32_t>(ESP8266TrueRandom.random(0, 128));
+            color = static_cast<uint32_t>(random(0, 128));
             step = 0U;
             isPaused = false;
             isClearing = false;
@@ -270,7 +270,7 @@ namespace {
             if (step == 0U) {
                 isClearing = false;
                 step = 0U;
-                color = static_cast<uint32_t>(ESP8266TrueRandom.random(0, 128));
+                color = static_cast<uint32_t>(random(0, 128));
             } else {
                 step--;
             }
@@ -287,7 +287,7 @@ namespace {
         static uint32_t pauseStart = 0U;
 
         if (Effects::checkCommandReceived()) {
-            color = static_cast<uint32_t>(ESP8266TrueRandom.random(0, 128));
+            color = static_cast<uint32_t>(random(0, 128));
             filled = 0U;
             isPaused = false;
             isClearing = false;
@@ -342,7 +342,7 @@ namespace {
             } else {
                 isClearing = false;
                 filled = 0U;
-                color = static_cast<uint32_t>(ESP8266TrueRandom.random(0, 128));
+                color = static_cast<uint32_t>(random(0, 128));
                 for (uint32_t i = StripControl::MATRIX_HEIGHT - 1U; i > 0U; i--) {
                     const uint8_t j = random8(static_cast<uint8_t>(i + 1U));
                     const uint32_t tmp = order[i];
@@ -373,12 +373,12 @@ namespace {
             if (millis() - pauseStartTime >= static_cast<uint16_t>(DrawDelays::PIXEL_FILL_DELAY)) {
                 isPaused = false;
                 filledCount = 0U;
-                color = static_cast<uint32_t>(ESP8266TrueRandom.random(0, 128));
+                color = static_cast<uint32_t>(random(0, 128));
                 for (uint32_t i = 0U; i < StripControl::MATRIX_LEDS; i++) {
                     order[i] = i;
                 }
                 for (uint32_t i = StripControl::MATRIX_LEDS - 1U; i > 0U; i--) {
-                    const auto j = static_cast<uint32_t>(ESP8266TrueRandom.random(0, static_cast<int32_t>(i) + 1));
+                    const auto j = static_cast<uint32_t>(random(0, static_cast<int32_t>(i) + 1));
                     const uint32_t tmp = order[i];
                     order[i] = order[j];
                     order[j] = tmp;
@@ -434,7 +434,7 @@ namespace {
             arrPos = 0U;
             pos = 0U;
             n = 0U;
-            color = static_cast<uint32_t>(ESP8266TrueRandom.random(0, 128));
+            color = static_cast<uint32_t>(random(0, 128));
             return;
         }
 
@@ -448,7 +448,7 @@ namespace {
         } else {
             pos = pos + chameleon[arrPos] + 1U;
             arrPos++;
-            color = static_cast<uint32_t>(ESP8266TrueRandom.random(0, 128));
+            color = static_cast<uint32_t>(random(0, 128));
             n = pos;
             arrVolume++;
         }
@@ -458,7 +458,7 @@ namespace {
             arrPos = 0U;
             pos = 0U;
             n = 0U;
-            color = static_cast<uint32_t>(ESP8266TrueRandom.random(0, 128));
+            color = static_cast<uint32_t>(random(0, 128));
         }
     }
 
@@ -471,7 +471,7 @@ namespace {
 
         if (Effects::checkCommandReceived() || colorTo == 0U) {
             colorFrom = (colorTo == 0U) ? 0U : colorTo;
-            colorTo = static_cast<uint32_t>(ESP8266TrueRandom.random(0, 128));
+            colorTo = static_cast<uint32_t>(random(0, 128));
             phase = 0.0F;
             colorBlend = 0U;
             lastTime = millis();
@@ -493,13 +493,13 @@ namespace {
 
         constexpr uint8_t minBrtns = 15U;
         const uint8_t brightness =
-                minBrtns + static_cast<uint8_t>(brightnessFloat * static_cast<float>((255U - minBrtns)));
+                minBrtns + static_cast<uint8_t>(brightnessFloat * static_cast<float>(255U - minBrtns));
 
         colorBlend += 1;
         if (colorBlend >= 256U) {
             colorBlend = 0U;
             colorFrom = colorTo;
-            colorTo = static_cast<uint32_t>(ESP8266TrueRandom.random(0, 128));
+            colorTo = static_cast<uint32_t>(random(0, 128));
         }
 
         const CRGB cFrom(pgm_read_dword_near(&Colors::mainColors[colorFrom]));
@@ -554,7 +554,7 @@ namespace {
                     Effects::drawPicture(images[imageNum]);
                     StripControl::show();
                     do {
-                        imageNum = static_cast<uint32_t>(ESP8266TrueRandom.random(0, static_cast<long>(IMAGES_COUNT)));
+                        imageNum = static_cast<uint32_t>(random(0, static_cast<long>(IMAGES_COUNT)));
                         randomCounter++;
                         if (randomCounter > 15U) {
                             break;

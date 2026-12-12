@@ -192,16 +192,13 @@ namespace {
 
         if (step < 2U) {
             if (!overPopulated) {
-                const auto rndLed = static_cast<uint16_t>(
-                        ESP8266TrueRandom.random(0, static_cast<int32_t>(StripControl::MATRIX_LEDS)));
-                const auto rndColor =
-                        static_cast<uint8_t>(ESP8266TrueRandom.random(0, static_cast<int32_t>(starColorsCount)));
+                const auto rndLed = static_cast<uint16_t>(random(0, static_cast<int>(StripControl::MATRIX_LEDS)));
+                const auto rndColor = static_cast<uint8_t>(random(0, static_cast<int>(starColorsCount)));
                 addStar(rndLed, starColors[rndColor]);
             }
             step++;
         } else if (step < 10U) {
-            const auto rndLed =
-                    static_cast<uint16_t>(ESP8266TrueRandom.random(0, static_cast<int32_t>(StripControl::MATRIX_LEDS)));
+            const auto rndLed = static_cast<uint16_t>(random(0, static_cast<int>(StripControl::MATRIX_LEDS)));
             removeStar(rndLed);
             step++;
         } else {
@@ -426,9 +423,9 @@ namespace {
                 --currentCol[i];
             } else {
                 currentCol[i] = static_cast<uint8_t>(static_cast<uint16_t>(StripControl::MATRIX_WIDTH) + 4U +
-                                                     static_cast<uint16_t>(ESP8266TrueRandom.random(0, 10)));
+                                                     static_cast<uint16_t>(random(0, 10)));
                 currentRow[i] = static_cast<uint8_t>(static_cast<uint16_t>(StripControl::MATRIX_WIDTH) + 6U +
-                                                     static_cast<uint16_t>(ESP8266TrueRandom.random(0, 10)));
+                                                     static_cast<uint16_t>(random(0, 10)));
             }
         }
     }

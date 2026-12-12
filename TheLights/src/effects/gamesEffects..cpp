@@ -125,12 +125,12 @@ namespace {
         }
 
         if (snakeX[0] == foodX && snakeY[0] == foodY) {
-            foodX = static_cast<int8_t>(ESP8266TrueRandom.random(0, static_cast<int32_t>(StripControl::MATRIX_WIDTH)));
-            foodY = static_cast<int8_t>(ESP8266TrueRandom.random(0, static_cast<int32_t>(StripControl::MATRIX_HEIGHT)));
+            foodX = static_cast<int8_t>(random(0, static_cast<long>(StripControl::MATRIX_WIDTH)));
+            foodY = static_cast<int8_t>(random(0, static_cast<long>(StripControl::MATRIX_HEIGHT)));
         }
 
-        if (ESP8266TrueRandom.random(0, 10) == 0) {
-            snakeDirection = static_cast<uint32_t>(ESP8266TrueRandom.random(0, 4));
+        if (random(0, 10) == 0) {
+            snakeDirection = static_cast<uint32_t>(random(0, 4));
         }
     }
 
@@ -185,14 +185,13 @@ namespace {
 
     void addNewFigure() {
         if (numFallingFigures < 5U) {
-            const auto figureIndex = static_cast<int8_t>(ESP8266TrueRandom.random(0, 14));
+            const auto figureIndex = static_cast<int8_t>(random(0, 14));
             int8_t x = 0;
             int8_t y = 0;
             uint32_t attempts = 0U;
 
             do {
-                x = static_cast<int8_t>(
-                        ESP8266TrueRandom.random(0, static_cast<int32_t>(StripControl::MATRIX_WIDTH - 2U)));
+                x = static_cast<int8_t>(random(0, static_cast<long>(StripControl::MATRIX_WIDTH - 2U)));
                 y = static_cast<int8_t>(StripControl::MATRIX_HEIGHT - 1U);
                 attempts++;
                 if (attempts > 20U) {
@@ -387,8 +386,8 @@ namespace {
 
             if (!enemyAlive[i] || enemyY[i] > 12.0F) {
                 enemyAlive[i] = true;
-                enemyY[i] = -random8(1U, 5U);
-                enemyX[i] = random8(0U, 12U);
+                enemyY[i] = static_cast<float>(-random8(1U, 5U));
+                enemyX[i] = static_cast<float>(random8(0U, 12U));
             }
         }
 
@@ -443,12 +442,10 @@ namespace {
             if (currentRow[i] > 0U) {
                 --currentRow[i];
             } else {
-                currentCol[i] = static_cast<uint8_t>(
-                        ESP8266TrueRandom.random(0, static_cast<int32_t>(StripControl::MATRIX_WIDTH)));
+                currentCol[i] = static_cast<uint8_t>(random(0, static_cast<long>(StripControl::MATRIX_WIDTH)));
                 currentRow[i] = StripControl::MATRIX_HEIGHT + 8U +
-                                static_cast<uint8_t>(ESP8266TrueRandom.random(
-                                        0, static_cast<int32_t>(StripControl::MATRIX_HEIGHT + 3U)));
-                lineLength[i] = 5U + static_cast<uint8_t>(ESP8266TrueRandom.random(0, 5));
+                                static_cast<uint8_t>(random(0, static_cast<long>(StripControl::MATRIX_HEIGHT + 3U)));
+                lineLength[i] = 5U + static_cast<uint8_t>(random(0, 5));
             }
         }
 

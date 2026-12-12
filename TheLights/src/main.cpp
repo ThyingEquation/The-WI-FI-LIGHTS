@@ -163,6 +163,14 @@ void setup() {
         enableAll();
     }
 
+    // Случайные числа берутся из аппаратного генератора ESP8266. random() ядра читает его напрямую,
+    // но только пока не вызван randomSeed(): после него он превращается в программный rand(),
+    // поэтому randomSeed() в проекте не вызывается.
+    // Генератор FastLED (random8/random16) — программный и стартует с постоянного зерна 1337, так что
+    // его зерно берётся из аппаратного генератора: без сида «случайные» значения эффектов (шум, палитры,
+    // мерцание, порядок заливки) повторяются при каждом включении.
+    random16_set_seed(static_cast<uint16_t>(random(65536)));
+
     StripControl::strip.Begin();
     fill_solid(&StripControl::leds[0], static_cast<int>(StripControl::MATRIX_LEDS), CRGB::Black);
     StripControl::strip.Show();
@@ -314,8 +322,7 @@ namespace {
                 uint32_t randomCounter = 0U;
                 uint32_t chosenAllowedIdx = 0U;
                 do {
-                    chosenAllowedIdx = static_cast<uint32_t>(
-                            ESP8266TrueRandom.random(0, static_cast<int32_t>(allowedEffects.size())));
+                    chosenAllowedIdx = static_cast<uint32_t>(random(0, static_cast<int32_t>(allowedEffects.size())));
                     randomCounter++;
                     if (randomCounter > allowedEffects.size() * 2U) {
                         break;

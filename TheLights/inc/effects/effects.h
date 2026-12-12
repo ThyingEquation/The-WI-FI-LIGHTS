@@ -1,6 +1,5 @@
 #pragma once
 
-#include <ESP8266TrueRandom.h>
 #include <string_view>
 
 #include "main.h"

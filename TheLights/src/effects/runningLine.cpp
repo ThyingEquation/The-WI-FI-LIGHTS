@@ -100,7 +100,7 @@ namespace Effects {
     void initRunningLine() {
         matrix.begin();
         matrix.setTextWrap(false);
-        matrix.setTextColor(pgm_read_dword(&(Colors::mainColors[ESP8266TrueRandom.random(0, 128)])));
+        matrix.setTextColor(pgm_read_dword(&(Colors::mainColors[random(0, 128)])));
     }
 
     void drawRunningLine(const uint32_t subMode) {
@@ -121,7 +121,7 @@ namespace Effects {
             poemX = static_cast<int32_t>(StripControl::MATRIX_WIDTH);
             currentPoem = 0U;
 
-            matrix.setTextColor(pgm_read_dword(&(Colors::mainColors[ESP8266TrueRandom.random(0, 128)])));
+            matrix.setTextColor(pgm_read_dword(&(Colors::mainColors[random(0, 128)])));
 
             if (subMode > 8U) {
                 return;
@@ -172,7 +172,7 @@ namespace Effects {
 
         if (x < -textLength[subMode] - 10) {
             x = static_cast<int32_t>(StripControl::MATRIX_WIDTH);
-            matrix.setTextColor(pgm_read_dword(&(Colors::mainColors[ESP8266TrueRandom.random(0, 128)])));
+            matrix.setTextColor(pgm_read_dword(&(Colors::mainColors[random(0, 128)])));
         }
         StripControl::show();
     }
