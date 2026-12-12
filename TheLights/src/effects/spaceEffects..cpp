@@ -175,10 +175,11 @@ namespace {
         delay(10U);
 
         if (Effects::checkCommandReceived()) {
-            const auto rndLed =
-                    static_cast<uint16_t>(ESP8266TrueRandom.random(0, static_cast<int32_t>(StripControl::MATRIX_LEDS)));
-            const auto rndColor =
-                    static_cast<uint8_t>(ESP8266TrueRandom.random(0, static_cast<int32_t>(starColorsCount)));
+            currentStarCount = 0U;
+            step = 0U;
+            lastTime = 0U;
+            const auto rndLed = static_cast<uint16_t>(random(0, static_cast<int32_t>(StripControl::MATRIX_LEDS)));
+            const auto rndColor = static_cast<uint8_t>(random(0, static_cast<int32_t>(starColorsCount)));
             addStar(rndLed, starColors[rndColor]);
         }
 
