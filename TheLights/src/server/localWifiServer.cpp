@@ -112,19 +112,19 @@ namespace SettingsServer {
 
         html += "Имя гирлянды (текущее: <b>" + static_cast<String>(Settings::parameters.localNetworkSsid) +
                 "</b>):<br>";
-        html += "<input type='text' name='g_name' placeholder='Введите новое имя'><br><br>";
+        html += "<input type='text' name='g_name' maxlength='31' placeholder='Введите новое имя (до 31 символа)'><br><br>";
 
         html += "Пароль гирлянды (текущее: <b>" + static_cast<String>(Settings::parameters.localNetworkPassword) +
                 "</b>):<br>";
-        html += "<input type='text' name='g_pass' placeholder='Введите новый пароль (мин. 8 символов)'><br><br>";
+        html += "<input type='text' name='g_pass' maxlength='63' placeholder='Введите новый пароль (8-63 символа)'><br><br>";
 
         html += "Имя вашей Wi-Fi сети (текущее: <b>" + static_cast<String>(Settings::parameters.stationNetworkSsid) +
                 "</b>):<br>";
-        html += "<input type='text' name='wifi_ssid' placeholder='Введите новое имя'><br><br>";
+        html += "<input type='text' name='wifi_ssid' maxlength='31' placeholder='Введите новое имя (до 31 символа)'><br><br>";
 
         html += "Пароль вашей Wi-Fi сети (текущий: <b>" +
                 static_cast<String>(Settings::parameters.stationNetworkPassword) + "</b>):<br>";
-        html += "<input type='text' name='wifi_pass' placeholder='Введите новый пароль (мин. 8 символов)'><br><br>";
+        html += "<input type='text' name='wifi_pass' maxlength='63' placeholder='Введите новый пароль (мин. 8 символов)'><br><br>";
 
         html += "Режим работы:<br>";
         html += "<label><input type='radio' name='workMode' value='1'" +

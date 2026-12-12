@@ -30,22 +30,26 @@ namespace CommandsHandler {
 
         if (command.rfind(commands[0U]) == 0U) {
             command.remove_prefix(commands[0U].length());
-            const size_t len = std::min(command.size(), static_cast<size_t>(32));
+            const size_t len = std::min(command.size(), sizeof(Settings::parameters.localNetworkSsid) - 1U);
             (void) command.copy(&Settings::parameters.localNetworkSsid[0], len);
             Settings::parameters.localNetworkSsid[len] = '\0';
         } else if (command.rfind(commands[1U]) == 0U) {
             command.remove_prefix(commands[1U].length());
-            const size_t len = std::min(command.size(), static_cast<size_t>(64));
-            (void) command.copy(&Settings::parameters.localNetworkPassword[0], len);
-            Settings::parameters.localNetworkPassword[len] = '\0';
+            const size_t len = std::min(command.size(), sizeof(Settings::parameters.localNetworkPassword) - 1U);
+            if (len > 0U && len < 8U) { // пароль точки доступа короче 8 символов не поднимет AP после перезагрузки
+                isFailed = true;
+            } else {
+                (void) command.copy(&Settings::parameters.localNetworkPassword[0], len);
+                Settings::parameters.localNetworkPassword[len] = '\0';
+            }
         } else if (command.rfind(commands[2U]) == 0U) {
             command.remove_prefix(commands[2U].length());
-            const size_t len = std::min(command.size(), static_cast<size_t>(32));
+            const size_t len = std::min(command.size(), sizeof(Settings::parameters.stationNetworkSsid) - 1U);
             (void) command.copy(&Settings::parameters.stationNetworkSsid[0], len);
             Settings::parameters.stationNetworkSsid[len] = '\0';
         } else if (command.rfind(commands[3U]) == 0U) {
             command.remove_prefix(commands[3U].length());
-            const size_t len = std::min(command.size(), static_cast<size_t>(64));
+            const size_t len = std::min(command.size(), sizeof(Settings::parameters.stationNetworkPassword) - 1U);
             (void) command.copy(&Settings::parameters.stationNetworkPassword[0], len);
             Settings::parameters.stationNetworkPassword[len] = '\0';
         } else if (command.rfind(commands[4U]) == 0U) {
